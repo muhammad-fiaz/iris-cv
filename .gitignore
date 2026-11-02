@@ -9,7 +9,6 @@ docs/.vitepress/cache/
 
 # IDEs & OS
 .idea/
-.vscode/
 *.iml
 .DS_Store
 *.suo
@@ -27,3 +26,5 @@ temp_*.png
 *.bin
 *.safetensors
 *.onnx
+config.bat
+node_modules
