@@ -12,8 +12,6 @@
 <a href="https://github.com/muhammad-fiaz/iris-cv/actions/workflows/ci.yml"><img src="https://github.com/muhammad-fiaz/iris-cv/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/iris-cv/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/iris-cv?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-💖-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/github.com/muhammad-fiaz/iris-cv/"><img alt="Hits" src="https://hits.sh/github.com/muhammad-fiaz/iris-cv.svg"/></a>
 
 <p><em>A fast computer vision library framework in Rust.</em></p>
@@ -21,6 +19,7 @@
 <b><a href="https://muhammad-fiaz.github.io/iris-cv/">Documentation</a> |
 <a href="https://muhammad-fiaz.github.io/iris-cv/api">API Reference</a> |
 <a href="CONTRIBUTING.md">Contributing</a></b>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 </div>
 
@@ -39,7 +38,7 @@ A Rust-powered, cross-platform computer vision and deep learning library designe
 - [Prerequisites & Supported Platforms](#prerequisites--supported-platforms)
 - [Features of Iris](#features-of-iris)
 - [Installation](#installation)
-  - [Build from Source](#build-from-source)
+ - [Build from Source](#build-from-source)
 - [Library Usage](#library-usage)
 - [Examples](#examples)
 - [Cargo Features](#cargo-features)
@@ -89,9 +88,9 @@ A Rust-powered, cross-platform computer vision and deep learning library designe
 Before installing Iris, ensure you have:
 
 - **Rust**: v1.85.0+ (Rust 2024 Edition). Install via [rustup](https://rustup.rs/):
-  ```bash
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-  ```
+ ```bash
+ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+ ```
 - **Cargo**: Comes bundled with Rust. Verify with `cargo --version`.
 
 ## Supported Platforms
@@ -153,27 +152,27 @@ use iris::prelude::*;
 use burn::backend::wgpu::{Wgpu, WgpuDevice};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    type Backend = Wgpu;
-    let device = WgpuDevice::default();
+ type Backend = Wgpu;
+ let device = WgpuDevice::default();
 
-    // 1. Open an image
-    let img: Image<Backend> = Image::open("assets/images/gradient.png", &device)?;
-    println!("Loaded image with shape: {:?}", img.shape());
+ // 1. Open an image
+ let img: Image<Backend> = Image::open("assets/images/gradient.png", &device)?;
+ println!("Loaded image with shape: {:?}", img.shape());
 
-    // 2. Convert to grayscale and apply Canny edges
-    let gray = img.grayscale()?;
-    let edges = gray.canny(50.0, 150.0)?;
+ // 2. Convert to grayscale and apply Canny edges
+ let gray = img.grayscale()?;
+ let edges = gray.canny(50.0, 150.0)?;
 
-    // 3. Draw bounding box and save
-    let mut canvas = edges.to_rgb()?;
-    canvas = canvas.draw_rectangle(
-        Rect::new(10, 10, 100, 100),
-        Scalar::new(1.0, 0.0, 0.0, 1.0),
-        2
-    )?;
-    canvas.save("output.png")?;
+ // 3. Draw bounding box and save
+ let mut canvas = edges.to_rgb()?;
+ canvas = canvas.draw_rectangle(
+ Rect::new(10, 10, 100, 100),
+ Scalar::new(1.0, 0.0, 0.0, 1.0),
+ 2
+ )?;
+ canvas.save("output.png")?;
 
-    Ok(())
+ Ok(())
 }
 ```
 
@@ -218,10 +217,14 @@ cargo run --example kmeans_clustering --features wgpu
 | `cuda` | Enables CUDA acceleration for the Burn backend. | No |
 | `tch` | Enables LibTorch backend acceleration. | No |
 
-> **Note**: `rayon` is a required dependency for parallel processing — it is always included.
+> **Note**: `rayon` is a required dependency for parallel processing - it is always included.
 
 ---
 
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
