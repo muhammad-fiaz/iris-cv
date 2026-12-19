@@ -13,13 +13,13 @@
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/iris-cv/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/iris-cv?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
 <a href="https://hits.sh/github.com/muhammad-fiaz/iris-cv/"><img alt="Hits" src="https://hits.sh/github.com/muhammad-fiaz/iris-cv.svg"/></a>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 <p><em>A fast computer vision library framework in Rust.</em></p>
 
 <b><a href="https://muhammad-fiaz.github.io/iris-cv/">Documentation</a> |
 <a href="https://muhammad-fiaz.github.io/iris-cv/api">API Reference</a> |
 <a href="CONTRIBUTING.md">Contributing</a></b>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 </div>
 
